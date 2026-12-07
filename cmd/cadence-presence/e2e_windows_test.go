@@ -173,6 +173,20 @@ func TestE2ELifecycleCrashResumeAndCleanStop(t *testing.T) {
 		s, ok := readState(root)
 		return ok && s.Machine.Open != nil && countType(spoolAll(root), "day.started") == 1
 	})
+	if want := winsys.IANAZone(winsys.TimeZoneKey()); want != "" {
+		var found bool
+		for _, l := range spoolAll(root) {
+			if strings.Contains(l, `"type":"day.started"`) {
+				found = strings.Contains(l, `"tz":"`+want+`"`)
+				if !found {
+					t.Fatalf("day.started should carry the IANA zone %s: %s", want, l)
+				}
+			}
+		}
+		if !found {
+			t.Fatal("no day.started line")
+		}
+	}
 	before, _ := readState(root)
 	if before.V != 1 {
 		t.Fatalf("state version %d", before.V)

@@ -36,7 +36,7 @@ func (c *common) parse(args []string) error {
 
 func (c *common) loc() (*time.Location, error) {
 	if c.tz == "" {
-		return time.Local, nil
+		return winsys.LocalZone(), nil
 	}
 	return time.LoadLocation(c.tz)
 }
