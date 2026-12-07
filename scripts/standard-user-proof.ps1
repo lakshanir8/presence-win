@@ -18,7 +18,7 @@ $cred = New-Object System.Management.Automation.PSCredential($user, $secure)
 $fail = 0
 function Invoke-AsUser([string[]]$ArgList, [string]$Label, [int]$Expect = 0) {
     $out = Join-Path $work "$Label.out"; $err = Join-Path $work "$Label.err"
-    $p = Start-Process -FilePath "$work\cadence-presence.exe" -ArgumentList $ArgList -Credential $cred -LoadUserProfile `
+    $p = Start-Process -FilePath "$work\cadence-presence.exe" -ArgumentList (@($ArgList) + @('--root', $root)) -Credential $cred -LoadUserProfile `
         -WorkingDirectory $work -Wait -PassThru -RedirectStandardOutput $out -RedirectStandardError $err -WindowStyle Hidden
     $text = ((Get-Content $out -Raw) + (Get-Content $err -Raw)).Trim()
     $ok = ($p.ExitCode -eq $Expect)
@@ -30,9 +30,10 @@ try {
     # Prove the user is not an administrator.
     $gm = (net localgroup Administrators) -join "`n"
     if ($gm -match "\b$user\b") { throw "$user is in Administrators" }
-    $root = "C:\Users\$user\AppData\Local\Cadence"
-    # The profile is created at first logon: the first run below creates it.
-    $v = Invoke-AsUser @('--version') 'version'
+    $root = "$work\data\Cadence"
+    # Start-Process -Credential keeps the parent's environment variables, so the data folder is given explicitly,
+    # inside a folder only this user can write to. Everything else is as for a real standard user.
+    $v = Invoke-AsUser @('version') 'version'
     if ($v -notmatch 'cadence-presence') { $fail++ }
     # Prove the process really is a non-admin one.
     $who = Invoke-AsUser @('doctor') 'doctor'
@@ -48,7 +49,7 @@ try {
     # Real event log read as the standard user.
     Invoke-AsUser @('backfill', '--since', (Get-Date).AddDays(-30).ToString('yyyy-MM-dd'), '--dry-run') 'eventlog' | Out-Null
     # Run, pause, resume, stop.
-    $run = Start-Process -FilePath "$work\cadence-presence.exe" -ArgumentList @('run', '--control-poll', '500ms') -Credential $cred `
+    $run = Start-Process -FilePath "$work\cadence-presence.exe" -ArgumentList @('run', '--root', $root, '--control-poll', '500ms') -Credential $cred `
         -LoadUserProfile -WorkingDirectory $work -PassThru -WindowStyle Hidden
     Start-Sleep -Seconds 6
     Invoke-AsUser @('status', '--json') 'status-running' | Out-Null
