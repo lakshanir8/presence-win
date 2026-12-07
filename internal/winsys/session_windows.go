@@ -8,7 +8,7 @@ import (
 	"syscall"
 	"unsafe"
 
-	"github.com/Lakinstinct/cadence-presence-win/internal/presence"
+	"github.com/lakshanir8/presence-win/internal/presence"
 )
 
 var (

@@ -5,7 +5,7 @@ package winsys
 import (
 	"errors"
 
-	"github.com/Lakinstinct/cadence-presence-win/internal/presence"
+	"github.com/lakshanir8/presence-win/internal/presence"
 )
 
 // Reader is a stub off Windows so the logic builds and tests on any OS.

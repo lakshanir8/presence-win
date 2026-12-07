@@ -13,8 +13,8 @@ import (
 	"time"
 	_ "time/tzdata"
 
-	"github.com/Lakinstinct/cadence-presence-win/internal/presence"
-	"github.com/Lakinstinct/cadence-presence-win/internal/winsys"
+	"github.com/lakshanir8/presence-win/internal/presence"
+	"github.com/lakshanir8/presence-win/internal/winsys"
 )
 
 const version = "1.01"

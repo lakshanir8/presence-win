@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Lakinstinct/cadence-presence-win/internal/presence"
+	"github.com/lakshanir8/presence-win/internal/presence"
 )
 
 // Runs as the standard user on the CI runner: no admin needed for either call.

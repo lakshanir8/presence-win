@@ -1,8 +1,8 @@
-# cadence-presence-win
+# presence-win
 
 Standalone Windows presence tool for Cadence. It does what the Mac app's `PresencePipeline` and `PresenceStateFile` do, on Windows, as a standard user. No admin, no network, no installer.
 
-**Version 1.01 (test build).** Owner: Lakshan I R.
+**Version 1.01 (test build).** Owner: Lakshan I R. Copyright (c) 2026 Lakshan I R.
 
 ## What it does
 
@@ -47,4 +47,4 @@ The state machine tests port `PresenceMachineTests` one for one. The pipeline, s
 
 ## Licence
 
-MIT.
+GPL-3.0.
