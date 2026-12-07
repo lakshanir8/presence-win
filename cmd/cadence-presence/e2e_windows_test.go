@@ -270,6 +270,8 @@ func TestE2EPauseClosesTheSpanAndResumeResumes(t *testing.T) {
 	wintest.Input()
 	startExe(t, "run", "--root", root, "--control-poll", "300ms")
 	waitFor(t, "span open", 20*time.Second, func() bool { s, ok := readState(root); return ok && s.Machine.Open != nil })
+	// A span with no whole second in it is not worth a row (the Mac drops it the same way), so let this one last.
+	time.Sleep(2500 * time.Millisecond)
 	out, code := runExe(t, "pause", "--root", root, "--minutes", "10")
 	if code != 0 || !strings.Contains(out, "paused until") {
 		t.Fatalf("%q %d", out, code)
