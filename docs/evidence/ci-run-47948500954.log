@@ -1,0 +1,522 @@
+Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {15797619-945c-4787-bc2e-4549fc2f82d1}
+Region: northcentralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Microsoft Windows Server 2025
+10.0.26100
+Datacenter
+##[endgroup]
+##[group]Runner Image
+Image: windows-2025-vs2026
+Version: 20261129.326.1
+Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Complete job name: windows
+##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+with:
+  repository: lakshanir8/presence-win
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: lakshanir8/presence-win
+##[group]Getting Git version info
+Working directory is 'D:\a\presence-win\presence-win'
+[command]"C:\Program Files\Git\bin\git.exe" version
+git version 2.56.1.windows.1
+##[endgroup]
+Temporarily overriding HOME='D:\a\_temp\8e38f78c-8d8f-44cb-bb21-355dd37a31b8' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\presence-win\presence-win
+Deleting the contents of 'D:\a\presence-win\presence-win'
+##[group]Initializing the repository
+[command]"C:\Program Files\Git\bin\git.exe" init D:\a\presence-win\presence-win
+Initialized empty Git repository in D:/a/presence-win/presence-win/.git/
+[command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/lakshanir8/presence-win
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+[command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+##[endgroup]
+##[group]Fetching the repository
+[command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8e686e1129e8b085fd2ccd492fdf40ba1704cee2:refs/remotes/origin/v1.01-test
+From https://github.com/lakshanir8/presence-win
+ * [new ref]         8e686e1129e8b085fd2ccd492fdf40ba1704cee2 -> origin/v1.01-test
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+[command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B v1.01-test refs/remotes/origin/v1.01-test
+Switched to a new branch 'v1.01-test'
+branch 'v1.01-test' set up to track 'origin/v1.01-test'.
+##[endgroup]
+[command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+8e686e1129e8b085fd2ccd492fdf40ba1704cee2
+##[group]Run actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+with:
+  go-version: 1.24.x
+  cache: false
+  check-latest: false
+  token: ***
+##[endgroup]
+Setup go version spec 1.24.x
+Attempting to download 1.24.x...
+(node:7468) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+matching 1.24.x...
+Acquiring 1.24.13 from https://github.com/actions/go-versions/releases/download/1.24.13-21696107652/go-1.24.13-win32-x64.zip
+Extracting Go...
+[command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command "$ErrorActionPreference = 'Stop' ; try { Add-Type -AssemblyName System.IO.Compression.ZipFile } catch { } ; try { [System.IO.Compression.ZipFile]::ExtractToDirectory('D:\a\_temp\go-1.24.13-win32-x64.zip', 'D:\a\_temp\95ece3d9-f5af-4d3e-8cbc-a3dc24c8f3a9', $true) } catch { if (($_.Exception.GetType().FullName -eq 'System.Management.Automation.MethodException') -or ($_.Exception.GetType().FullName -eq 'System.Management.Automation.RuntimeException') ){ Expand-Archive -LiteralPath 'D:\a\_temp\go-1.24.13-win32-x64.zip' -DestinationPath 'D:\a\_temp\95ece3d9-f5af-4d3e-8cbc-a3dc24c8f3a9' -Force } else { throw $_ } } ;"
+Successfully extracted go to D:\a\_temp\95ece3d9-f5af-4d3e-8cbc-a3dc24c8f3a9
+Adding to the cache ...
+Created link C:\hostedtoolcache\windows\go\1.24.13\x64 => D:\hostedtoolcache\windows\go\1.24.13\x64
+Created link C:\hostedtoolcache\windows\go\1.24.13\x64.complete => D:\hostedtoolcache\windows\go\1.24.13\x64.complete
+Successfully cached go to C:\hostedtoolcache\windows\go\1.24.13\x64
+Added go to the path
+Successfully set up Go version 1.24.x
+go version go1.24.13 windows/amd64
+
+##[group]go env
+set AR=ar
+set CC=gcc
+set CGO_CFLAGS=-O2 -g
+set CGO_CPPFLAGS=
+set CGO_CXXFLAGS=-O2 -g
+set CGO_ENABLED=1
+set CGO_FFLAGS=-O2 -g
+set CGO_LDFLAGS=-O2 -g
+set CXX=g++
+set GCCGO=gccgo
+set GO111MODULE=
+set GOAMD64=v1
+set GOARCH=amd64
+set GOAUTH=netrc
+set GOBIN=
+set GOCACHE=C:\Users\runneradmin\AppData\Local\go-build
+set GOCACHEPROG=
+set GODEBUG=
+set GOENV=C:\Users\runneradmin\AppData\Roaming\go\env
+set GOEXE=.exe
+set GOEXPERIMENT=
+set GOFIPS140=off
+set GOFLAGS=
+set GOGCCFLAGS=-m64 -mthreads -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=C:\Users\RUNNER~1\AppData\Local\Temp\go-build4201984402=/tmp/go-build -gno-record-gcc-switches
+set GOHOSTARCH=amd64
+set GOHOSTOS=windows
+set GOINSECURE=
+set GOMOD=D:\a\presence-win\presence-win\go.mod
+set GOMODCACHE=C:\Users\runneradmin\go\pkg\mod
+set GONOPROXY=
+set GONOSUMDB=
+set GOOS=windows
+set GOPATH=C:\Users\runneradmin\go
+set GOPRIVATE=
+set GOPROXY=https://proxy.golang.org,direct
+set GOROOT=C:\hostedtoolcache\windows\go\1.24.13\x64
+set GOSUMDB=sum.golang.org
+set GOTELEMETRY=local
+set GOTELEMETRYDIR=C:\Users\runneradmin\AppData\Roaming\go\telemetry
+set GOTMPDIR=
+set GOTOOLCHAIN=auto
+set GOTOOLDIR=C:\hostedtoolcache\windows\go\1.24.13\x64\pkg\tool\windows_amd64
+set GOVCS=
+set GOVERSION=go1.24.13
+set GOWORK=
+set PKG_CONFIG=pkg-config
+
+##[endgroup]
+##[group]Run test -z "$(gofmt -l .)"
+[36;1mtest -z "$(gofmt -l .)"[0m
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+##[group]Run go vet ./...
+[36;1mgo vet ./...[0m
+shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+##[endgroup]
+##[group]Run go test -p 1 -count=1 -timeout 20m -v ./...
+[36;1mgo test -p 1 -count=1 -timeout 20m -v ./...[0m
+shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+##[endgroup]
+=== RUN   TestE2EVersionAndHelp
+--- PASS: TestE2EVersionAndHelp (0.08s)
+=== RUN   TestE2EDoctor
+    e2e_windows_test.go:153: 
+        ok   folders C:\Users\RUNNER~1\AppData\Local\Temp\TestE2EDoctor1236110735\001\Cadence
+        ok   permissions 1 entr(ies), owner only 
+        ok   idle reader 124 s
+        ok   state file none yet
+--- PASS: TestE2EDoctor (0.25s)
+=== RUN   TestE2ELifecycleCrashResumeAndCleanStop
+    e2e_windows_test.go:194: state saved after the first event: {Open:0xc000201448 LastInput:0xc000201440 StartedDay:2026-12-07}
+--- PASS: TestE2ELifecycleCrashResumeAndCleanStop (2.49s)
+=== RUN   TestE2EPauseClosesTheSpanAndResumeResumes
+--- PASS: TestE2EPauseClosesTheSpanAndResumeResumes (3.50s)
+=== RUN   TestE2ESecondCopyIsRefused
+--- PASS: TestE2ESecondCopyIsRefused (10.59s)
+=== RUN   TestE2EInstallAndUninstall
+--- PASS: TestE2EInstallAndUninstall (0.19s)
+=== RUN   TestE2EBackfillFromFileIsIdempotent
+--- PASS: TestE2EBackfillFromFileIsIdempotent (0.63s)
+=== RUN   TestE2EBackfillReadsTheRealEventLog
+    e2e_windows_test.go:421: real event log: {
+          "days": [
+            {
+              "date": "2026-11-29",
+              "first": "2026-11-30T02:43:25+00:00",
+              "last": "2026-11-30T03:15:10+00:00",
+              "spans": 1
+            },
+            {
+              "date": "2026-12-07",
+              "first": "2026-12-07T23:50:30+00:00",
+              "last": "2026-12-07T23:53:47+00:00",
+              "spans": 1
+            }
+          ],
+          "dry_run": true,
+          "malformed": 0,
+          "since": "2026-10-08",
+          "skipped": 0,
+          "source": "powerlog",
+          "spans": 2,
+          "written": 0
+        }
+--- PASS: TestE2EBackfillReadsTheRealEventLog (3.15s)
+=== RUN   TestE2ETimeZoneChangeRestartsTheTool
+    e2e_windows_test.go:454: 2026/12/07 23:53:50 cadence-presence 1.02 started
+        2026/12/07 23:53:51 time zone changed (UTC to Tokyo Standard Time): restarting to use the new zone
+        2026/12/08 08:53:51 resumed saved presence state
+        2026/12/08 08:53:51 cadence-presence 1.02 started
+        2026/12/08 08:53:52 stop requested
+        
+--- PASS: TestE2ETimeZoneChangeRestartsTheTool (1.69s)
+PASS
+ok  	github.com/lakshanir8/presence-win/cmd/cadence-presence	30.341s
+=== RUN   TestRotatesAtTheLimitAndKeepsThree
+--- PASS: TestRotatesAtTheLimitAndKeepsThree (0.04s)
+PASS
+ok  	github.com/lakshanir8/presence-win/internal/logfile	0.059s
+=== RUN   TestOpensAtInputAndClosesAtTheLastActivityAfterFiveMinutes
+--- PASS: TestOpensAtInputAndClosesAtTheLastActivityAfterFiveMinutes (0.00s)
+=== RUN   TestFourMinutesFiftyNineIdleKeepsTheSpanAndFiveMinutesClosesIt
+--- PASS: TestFourMinutesFiftyNineIdleKeepsTheSpanAndFiveMinutesClosesIt (0.00s)
+=== RUN   TestIdleInputDoesNotOpenASpan
+--- PASS: TestIdleInputDoesNotOpenASpan (0.00s)
+=== RUN   TestBadSamplesAreIgnored
+--- PASS: TestBadSamplesAreIgnored (0.00s)
+=== RUN   TestASpanAcrossTheBoundaryIsCutAt0400AndTheNewDayStarts
+--- PASS: TestASpanAcrossTheBoundaryIsCutAt0400AndTheNewDayStarts (0.00s)
+=== RUN   TestASpanAcrossMidnightStaysOnOneDay
+--- PASS: TestASpanAcrossMidnightStaysOnOneDay (0.00s)
+=== RUN   TestASpanAcrossMidnightAndTheBoundaryIsCutOnlyAtTheBoundary
+--- PASS: TestASpanAcrossMidnightAndTheBoundaryIsCutOnlyAtTheBoundary (0.00s)
+=== RUN   TestAnOvernightAwakeMachineWithNoInputDoesNotStartADay
+--- PASS: TestAnOvernightAwakeMachineWithNoInputDoesNotStartADay (0.00s)
+=== RUN   TestSleepClosesAtTheEventAndWakeReopensOnTheNextInput
+--- PASS: TestSleepClosesAtTheEventAndWakeReopensOnTheNextInput (0.00s)
+=== RUN   TestSleepAfterFiveMinutesWithoutInputClosesAtTheLastInput
+--- PASS: TestSleepAfterFiveMinutesWithoutInputClosesAtTheLastInput (0.00s)
+=== RUN   TestASampleAfterAMissedWakeCountsAsAWake
+--- PASS: TestASampleAfterAMissedWakeCountsAsAWake (0.00s)
+=== RUN   TestLockAt1300AndUnlockAt1400
+--- PASS: TestLockAt1300AndUnlockAt1400 (0.00s)
+=== RUN   TestSamplesCarryTheLockStateWhenANotificationIsMissed
+--- PASS: TestSamplesCarryTheLockStateWhenANotificationIsMissed (0.00s)
+=== RUN   TestFastUserSwitchingActsAsLockAndUnlock
+--- PASS: TestFastUserSwitchingActsAsLockAndUnlock (0.00s)
+=== RUN   TestABackwardJumpClosesTheSpanAtTheLastInputAndStartsAgain
+--- PASS: TestABackwardJumpClosesTheSpanAtTheLastInputAndStartsAgain (0.00s)
+=== RUN   TestAForwardJumpClosesTheSpanAtTheLastInputBeforeIt
+--- PASS: TestAForwardJumpClosesTheSpanAtTheLastInputBeforeIt (0.00s)
+=== RUN   TestAGapUnderFiveMinutesIsNotAJump
+--- PASS: TestAGapUnderFiveMinutesIsNotAJump (0.00s)
+=== RUN   TestARestoredSnapshotClosesAStaleSpanAtItsLastInput
+--- PASS: TestARestoredSnapshotClosesAStaleSpanAtItsLastInput (0.00s)
+=== RUN   TestTheSameStreamGivesTheSameOutputs
+--- PASS: TestTheSameStreamGivesTheSameOutputs (0.00s)
+=== RUN   TestSavedShapeMatchesTheMacCodable
+--- PASS: TestSavedShapeMatchesTheMacCodable (0.00s)
+=== RUN   TestEventsKeepTheirOwnTimesAndOrder
+--- PASS: TestEventsKeepTheirOwnTimesAndOrder (0.00s)
+=== RUN   TestARejectedEventIsRetriedWithItsOriginalTimeAndNothingPassesIt
+--- PASS: TestARejectedEventIsRetriedWithItsOriginalTimeAndNothingPassesIt (0.00s)
+=== RUN   TestGivesUpAfterFourTriesAndTheNextEventStillGoesIn
+--- PASS: TestGivesUpAfterFourTriesAndTheNextEventStillGoesIn (0.00s)
+=== RUN   TestARefusalIsNotRetried
+--- PASS: TestARefusalIsNotRetried (0.00s)
+=== RUN   TestRetryDelayRepeatsTheLastOne
+--- PASS: TestRetryDelayRepeatsTheLastOne (0.00s)
+=== RUN   TestPausedDropsEventsAndPausingClosesTheOpenSpanNow
+--- PASS: TestPausedDropsEventsAndPausingClosesTheOpenSpanNow (0.00s)
+=== RUN   TestStopClosesAtTheMomentAndWaitsForTheQueue
+--- PASS: TestStopClosesAtTheMomentAndWaitsForTheQueue (0.00s)
+=== RUN   TestStartRoutesSourceEventsAndStopStopsTheSource
+--- PASS: TestStartRoutesSourceEventsAndStopStopsTheSource (0.00s)
+=== RUN   TestSamplingIntervals
+--- PASS: TestSamplingIntervals (0.00s)
+=== RUN   TestSamplerSamplesEvery30sWhileActiveAnd60sOnceIdle
+--- PASS: TestSamplerSamplesEvery30sWhileActiveAnd60sOnceIdle (0.00s)
+=== RUN   TestStateFileRoundTripAndGuards
+--- PASS: TestStateFileRoundTripAndGuards (0.01s)
+=== RUN   TestEngineSavesAfterEveryEventAndACrashResumesTheOpenSpan
+--- PASS: TestEngineSavesAfterEveryEventAndACrashResumesTheOpenSpan (0.14s)
+=== RUN   TestAFailedWriteLeavesTheMachineAndStateAsTheyWereAndTheRetryWritesOnce
+--- PASS: TestAFailedWriteLeavesTheMachineAndStateAsTheyWereAndTheRetryWritesOnce (0.06s)
+=== RUN   TestSpoolWriterRulesReplayCutsAndClock
+--- PASS: TestSpoolWriterRulesReplayCutsAndClock (0.05s)
+=== RUN   TestSpoolHoldsOnlyCountsAndTimestamps
+--- PASS: TestSpoolHoldsOnlyCountsAndTimestamps (0.01s)
+=== RUN   TestControlFilePausesAndResumesThePipeline
+--- PASS: TestControlFilePausesAndResumesThePipeline (0.00s)
+=== RUN   TestPowerLogNormalDay
+--- PASS: TestPowerLogNormalDay (0.00s)
+=== RUN   TestPowerLogOvernightSplitsAtTheBoundary
+--- PASS: TestPowerLogOvernightSplitsAtTheBoundary (0.00s)
+=== RUN   TestPowerLogDarkWakeIsIgnored
+--- PASS: TestPowerLogDarkWakeIsIgnored (0.00s)
+=== RUN   TestPowerLogDisplayOnAndOff
+--- PASS: TestPowerLogDisplayOnAndOff (0.00s)
+=== RUN   TestPowerLogDaylightSavingDay
+--- PASS: TestPowerLogDaylightSavingDay (0.00s)
+=== RUN   TestPowerLogMalformedLinesAreSkippedAndCounted
+--- PASS: TestPowerLogMalformedLinesAreSkippedAndCounted (0.00s)
+=== RUN   TestPowerLogUnsortedInputIsSortedByInstant
+--- PASS: TestPowerLogUnsortedInputIsSortedByInstant (0.00s)
+=== RUN   TestPowerLogMixedOffsetsAreInstants
+--- PASS: TestPowerLogMixedOffsetsAreInstants (0.00s)
+=== RUN   TestPowerLogUnterminatedIntervalIsDroppedUnlessToday
+--- PASS: TestPowerLogUnterminatedIntervalIsDroppedUnlessToday (0.00s)
+=== RUN   TestPowerLogSecondWakeWithoutSleepKeepsOneInterval
+--- PASS: TestPowerLogSecondWakeWithoutSleepKeepsOneInterval (0.00s)
+=== RUN   TestPowerLogEventsAfterNowAreIgnored
+--- PASS: TestPowerLogEventsAfterNowAreIgnored (0.00s)
+=== RUN   TestPowerLogDayTable
+--- PASS: TestPowerLogDayTable (0.00s)
+=== RUN   TestPowerLogReadsTheWindowsEventLogShape
+--- PASS: TestPowerLogReadsTheWindowsEventLogShape (0.00s)
+=== RUN   TestBackfillWritesPowerlogSpansAndDerivesActivity
+--- PASS: TestBackfillWritesPowerlogSpansAndDerivesActivity (0.03s)
+=== RUN   TestBackfillSecondRunWritesNothing
+--- PASS: TestBackfillSecondRunWritesNothing (0.03s)
+=== RUN   TestBackfillDuplicatesInOneBatchAreWrittenOnce
+--- PASS: TestBackfillDuplicatesInOneBatchAreWrittenOnce (0.02s)
+=== RUN   TestBackfillFutureDaysAreRefusedAndNothingIsWritten
+--- PASS: TestBackfillFutureDaysAreRefusedAndNothingIsWritten (0.00s)
+=== RUN   TestBackfillSpanEndingInTheFutureIsRefused
+--- PASS: TestBackfillSpanEndingInTheFutureIsRefused (0.00s)
+=== RUN   TestBackfillEmptyInputWritesNothing
+--- PASS: TestBackfillEmptyInputWritesNothing (0.00s)
+PASS
+ok  	github.com/lakshanir8/presence-win/internal/presence	0.394s
+=== RUN   TestEveryMappedZoneLoads
+--- PASS: TestEveryMappedZoneLoads (0.00s)
+=== RUN   TestReaderReadsIdleSecondsWithoutAdmin
+--- PASS: TestReaderReadsIdleSecondsWithoutAdmin (0.00s)
+=== RUN   TestRealInputResetsTheIdleClock
+    winsys_windows_test.go:41: idle before 27.4 s, after input 0.3 s
+--- PASS: TestRealInputResetsTheIdleClock (6.30s)
+=== RUN   TestSessionSourceStartsAndStopsCleanly
+--- PASS: TestSessionSourceStartsAndStopsCleanly (0.01s)
+=== RUN   TestSessionWindowMapsWindowsMessagesToPresenceEvents
+--- PASS: TestSessionWindowMapsWindowsMessagesToPresenceEvents (0.30s)
+=== RUN   TestRestrictToCurrentUserLeavesOnlyThisUser
+    winsys_windows_test.go:128: ACL: ["runnervmadfh8\\runneradmin:(OI)(CI)(F)"] (user S-1-5-21-3844424287-2097225502-1594716964-500)
+--- PASS: TestRestrictToCurrentUserLeavesOnlyThisUser (0.07s)
+=== RUN   TestSingleInstanceMutex
+--- PASS: TestSingleInstanceMutex (0.00s)
+=== RUN   TestStopEventRoundTrip
+--- PASS: TestStopEventRoundTrip (0.01s)
+=== RUN   TestAutostartInstallsAndRemovesPerUserRunEntry
+--- PASS: TestAutostartInstallsAndRemovesPerUserRunEntry (0.05s)
+=== RUN   TestEventLogIsReadableByAStandardUserCall
+    winsys_windows_test.go:203: event log: 441 bytes, 9 events, 2 spans, 0 malformed
+--- PASS: TestEventLogIsReadableByAStandardUserCall (0.48s)
+=== RUN   TestTimeZoneKeyIsReadable
+    winsys_windows_test.go:213: time zone key: UTC
+--- PASS: TestTimeZoneKeyIsReadable (0.00s)
+PASS
+ok  	github.com/lakshanir8/presence-win/internal/winsys	7.258s
+?   	github.com/lakshanir8/presence-win/internal/wintest	[no test files]
+##[group]Run mkdir -p dist
+[36;1mmkdir -p dist[0m
+[36;1mGOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui" -o dist/cadence-presence.exe ./cmd/cadence-presence[0m
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+##[group]Run ./dist/cadence-presence.exe --version
+[36;1m./dist/cadence-presence.exe --version[0m
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+cadence-presence 1.02
+##[group]Run if go list -deps ./cmd/cadence-presence | grep -E '^(net|net/http|crypto/tls)$'; then echo "network package linked"; exit 1; fi
+[36;1mif go list -deps ./cmd/cadence-presence | grep -E '^(net|net/http|crypto/tls)$'; then echo "network package linked"; exit 1; fi[0m
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+##[group]Run ./scripts/standard-user-proof.ps1 -Exe dist/cadence-presence.exe
+[36;1m./scripts/standard-user-proof.ps1 -Exe dist/cadence-presence.exe[0m
+shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+##[endgroup]
+[ok] version exit 0 (want 0)
+cadence-presence 1.02
+
+[ok] doctor exit 0 (want 0)
+ok   folders C:\cp-proof\data\Cadence
+ok   permissions 1 entr(ies), owner only 
+ok   idle reader 23 s
+ok   state file none yet
+
+[ok] backfill exit 0 (want 0)
+{
+  "days": [
+    {
+      "date": "2026-12-06",
+      "first": "2026-12-06T09:00:00+00:00",
+      "last": "2026-12-06T11:00:00+00:00",
+      "spans": 1
+    }
+  ],
+  "dry_run": false,
+  "malformed": 0,
+  "since": "2026-12-05",
+  "skipped": 0,
+  "source": "powerlog",
+  "spans": 1,
+  "written": 1
+}
+
+[ok] eventlog exit 0 (want 0)
+Found 2 spans on 2 days. Nothing written.
+
+Date        First  Last   Spans
+2026-11-29  02:43  03:15  1
+2026-12-07  23:50  23:54  1
+
+[ok] status-running exit 0 (want 0)
+{
+  "autostart": "",
+  "root": "C:\\cp-proof\\data\\Cadence",
+  "running": true,
+  "state": {
+    "open": false,
+    "locked": false,
+    "asleep": false
+  },
+  "version": "1.02"
+}
+
+[ok] pause exit 0 (want 0)
+capture paused until 2026-12-07T23:59:29Z
+
+[ok] resume exit 0 (want 0)
+capture resumed
+
+[ok] stop exit 0 (want 0)
+stopped
+
+run exit code: 0
+administrator is refused entry to the owner-only folder: True
+C:\cp-proof\data\Cadence runnervmadfh8\cpstd:(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\cp-proof\data\Cadence\jobs
+C:\cp-proof\data\Cadence\logs
+C:\cp-proof\data\Cadence\spool
+C:\cp-proof\data\Cadence\state
+C:\cp-proof\data\Cadence\jobs\pause.json
+C:\cp-proof\data\Cadence\logs\presence.log
+C:\cp-proof\data\Cadence\spool\presence-2026-12-06.ndjson
+C:\cp-proof\data\Cadence\state\presence-machine.json
+2026/12/07 23:54:23 cadence-presence 1.02 started
+2026/12/07 23:54:32 stop requested
+
+standard user proof: ok
+##[group]Run sha256sum dist/cadence-presence.exe | tee dist/cadence-presence.exe.sha256
+[36;1msha256sum dist/cadence-presence.exe | tee dist/cadence-presence.exe.sha256[0m
+shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+5eba8cfab2eb22595dd65c58bc7ef1f196e07868fe3ccca44647aa5cb0a3ba88 *dist/cadence-presence.exe
+##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+with:
+  name: cadence-presence-win
+  path: dist/cadence-presence.exe
+dist/cadence-presence.exe.sha256
+
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+##[endgroup]
+(node:1256) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Multiple search paths detected. Calculating the least common ancestor of all paths
+The least common ancestor is D:\a\presence-win\presence-win\dist. This will be the root directory of the artifact
+With the provided path, there will be 2 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Beginning upload of artifact content to blob storage
+(node:1256) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Uploaded bytes 1257267
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact zip is 68675378270cd61a83b8587cc0da28b67a36e1e37f759cffa8aaee5332dfa267
+Finalizing artifact upload
+Artifact cadence-presence-win.zip successfully finalized. Artifact ID 16118740710
+Artifact cadence-presence-win has been successfully uploaded! Final size is 1257267 bytes. Artifact ID is 16118740710
+Artifact download URL: https://github.com/lakshanir8/presence-win/actions/runs/47948500954/artifacts/16118740710
+Post job cleanup.
+(node:2156) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Post job cleanup.
+[command]"C:\Program Files\Git\bin\git.exe" version
+git version 2.56.1.windows.1
+Temporarily overriding HOME='D:\a\_temp\6c4b6952-bc8f-4196-a580-8a09a6a0802b' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\presence-win\presence-win
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+[command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

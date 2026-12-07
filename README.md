@@ -2,7 +2,7 @@
 
 Standalone Windows presence tool for Cadence. It does what the Mac app's `PresencePipeline` and `PresenceStateFile` do, on Windows, as a standard user. No admin, no network, no installer.
 
-**Version 1.01 (test build).** Owner: Lakshan I R. Copyright (c) 2026 Lakshan I R.
+**Version 1.02 (test build).** Owner: Lakshan I R. Copyright (c) 2026 Lakshan I R.
 
 ## What it does
 
@@ -14,7 +14,7 @@ Standalone Windows presence tool for Cadence. It does what the Mac app's `Presen
 
 ## Where things live
 
-`%LOCALAPPDATA%\Cadence\` (per-user profile folder, readable only by you and administrators by default Windows ACLs):
+`%LOCALAPPDATA%\Cadence\` (owner only: inheritance removed, one entry for your user, SYSTEM and Administrators removed):
 
 | Folder | What |
 | --- | --- |
@@ -36,7 +36,7 @@ Idle seconds and timestamps only. No keystrokes, key counts, mouse movement, app
 
 ```
 go test ./...
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o cadence-presence.exe ./cmd/cadence-presence
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o cadence-presence.exe ./cmd/cadence-presence
 cadence-presence.exe            # runs until Ctrl+C
 cadence-presence.exe --version
 ```
@@ -44,6 +44,14 @@ cadence-presence.exe --version
 Flags: `--root` (data folder), `--tz` (IANA zone for workdays, default the machine's).
 
 The state machine tests port `PresenceMachineTests` one for one. The pipeline, state file and spool tests cover the behaviour of `PresencePipeline.swift`, `PresenceStateFile.swift` and the Mac `recordPresence` rules.
+
+## Commands
+
+`run`, `stop`, `status [--json]`, `pause --minutes N | --until-resumed`, `resume`, `backfill --since DATE [--dry-run] [--file F] [--json]`, `install`, `uninstall`, `doctor`, `version`.
+
+## Documentation
+
+The full build record is in [`docs/`](docs/00-index.md): every step, file, Mac to Windows mapping, decision, test and CI result. See also [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
