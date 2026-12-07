@@ -5,7 +5,7 @@ param([Parameter(Mandatory = $true)][string]$Exe)
 $ErrorActionPreference = 'Stop'
 $user = 'cpstd'
 $chars = (48..57) + (65..90) + (97..122)
-$plain = -join ((1..24) | ForEach-Object { [char]($chars | Get-Random) }) + 'aA1!'
+$plain = -join ((1..10) | ForEach-Object { [char]($chars | Get-Random) }) + 'aA1!'
 $secure = ConvertTo-SecureString $plain -AsPlainText -Force
 $work = 'C:\cp-proof'
 New-Item -ItemType Directory -Force $work | Out-Null
