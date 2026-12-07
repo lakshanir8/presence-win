@@ -472,3 +472,35 @@ func TestSpoolHoldsOnlyCountsAndTimestamps(t *testing.T) {
 		}
 	}
 }
+
+func TestControlFilePausesAndResumesThePipeline(t *testing.T) {
+	clk := &fakeClock{t: at("2026-10-29", 9, 0)}
+	rec := &fakeRecorder{}
+	var slept []time.Duration
+	p := newPipe(rec, clk, &slept)
+	c := NewControl(filepath.Join(tmp(t), "jobs"))
+	var last time.Time
+	c.Apply(p, &last) // no file: nothing
+	p.Submit(Sample(0, true))
+	if err := c.WritePause(clk.Now().Add(time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	clk.Advance(time.Minute)
+	c.Apply(p, &last)
+	if p.PausedUntil().IsZero() {
+		t.Fatal("not paused")
+	}
+	p.Submit(Sample(0, true)) // dropped
+	p.Drain()
+	if len(rec.okays) != 2 || rec.okays[1].ev.Kind != KindStop {
+		t.Fatalf("%+v", rec.okays)
+	}
+	c.WriteResume()
+	c.Apply(p, &last)
+	if !p.PausedUntil().IsZero() {
+		t.Fatal("still paused")
+	}
+	os.WriteFile(c.Path, []byte("garbage"), 0o600)
+	c.Apply(p, &last) // unreadable counts as none
+	p.Stop()
+}

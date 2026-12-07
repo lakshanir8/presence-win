@@ -1,23 +1,32 @@
-// cadence-presence: standalone Windows presence tool. Samples idle time every 30 s and records awake spans
-// (and day starts) to %LOCALAPPDATA%\Cadence\spool, with the state machine saved after every event in
-// %LOCALAPPDATA%\Cadence\state. Runs as the standard user; needs no admin rights and no network.
+// cadence-presence: standalone Windows presence tool, a port of the Cadence presence pipeline.
+// Runs as the standard user; needs no admin rights and no network. See README.md.
 package main
 
 import (
-	"flag"
 	"fmt"
-	"log"
 	"os"
-	"os/signal"
 	"path/filepath"
-	"time"
-	_ "time/tzdata"
 
-	"github.com/lakshanir8/presence-win/internal/presence"
 	"github.com/lakshanir8/presence-win/internal/winsys"
 )
 
-const version = "1.01"
+const version = "1.02"
+
+const usage = `cadence-presence ` + version + `
+
+  run         sample idle time and record presence (default)
+  stop        stop the running copy cleanly (closes the open span)
+  status      show whether it runs, the saved state and the autostart entry  [--json]
+  pause       pause capture: --minutes N, or --until-resumed
+  resume      resume capture
+  backfill    add spans from the System event log: --since YYYY-MM-DD [--dry-run] [--file F] [--json]
+  install     start at sign-in (per-user Run key, no admin)
+  uninstall   remove the sign-in entry
+  doctor      check folders, permissions and the idle reader
+  version
+
+Global: --root DIR (data folder, default %LOCALAPPDATA%\Cadence), --tz ZONE (default: this machine's)
+`
 
 func defaultRoot() string {
 	if d := os.Getenv("LOCALAPPDATA"); d != "" {
@@ -28,65 +37,39 @@ func defaultRoot() string {
 }
 
 func main() {
-	root := flag.String("root", defaultRoot(), "folder for state/, spool/ and logs/")
-	tz := flag.String("tz", "", "IANA time zone for workdays (default: this machine's)")
-	showVersion := flag.Bool("version", false, "print the version and exit")
-	flag.Parse()
-	if *showVersion {
+	winsys.AttachParentConsole()
+	args := os.Args[1:]
+	cmd := "run"
+	if len(args) > 0 && len(args[0]) > 0 && args[0][0] != '-' {
+		cmd, args = args[0], args[1:]
+	}
+	var code int
+	switch cmd {
+	case "run":
+		code = cmdRun(args)
+	case "stop":
+		code = cmdStop(args)
+	case "status":
+		code = cmdStatus(args)
+	case "pause":
+		code = cmdPause(args)
+	case "resume":
+		code = cmdResume(args)
+	case "backfill":
+		code = cmdBackfill(args)
+	case "install":
+		code = cmdInstall(args)
+	case "uninstall":
+		code = cmdUninstall(args)
+	case "doctor":
+		code = cmdDoctor(args)
+	case "version", "--version", "-version":
 		fmt.Println("cadence-presence", version)
-		return
+	case "help", "--help", "-h":
+		fmt.Print(usage)
+	default:
+		fmt.Fprintf(os.Stderr, "unknown command %q\n\n%s", cmd, usage)
+		code = 2
 	}
-	for _, d := range []string{"state", "spool", "logs"} {
-		if err := os.MkdirAll(filepath.Join(*root, d), 0o700); err != nil {
-			log.Fatal(err)
-		}
-	}
-	lf, err := os.OpenFile(filepath.Join(*root, "logs", "presence.log"), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
-	if err == nil {
-		defer lf.Close()
-		log.SetOutput(lf)
-	}
-	loc := time.Local
-	if *tz != "" {
-		if l, err := time.LoadLocation(*tz); err == nil {
-			loc = l
-		} else {
-			log.Fatalf("unknown time zone %q", *tz)
-		}
-	}
-	cal := presence.StandardCalendar(loc)
-	state := presence.NewStateFile(filepath.Join(*root, "state"))
-	var restoring *presence.Machine
-	switch l := state.Load(); l.Kind {
-	case presence.LoadMachine:
-		restoring = &l.Machine
-		log.Printf("resumed saved presence state")
-	case presence.LoadUnreadable:
-		log.Printf("saved presence state unreadable: starting fresh")
-	}
-	writer := &presence.SpoolWriter{Dir: filepath.Join(*root, "spool"), Cal: cal}
-	engine := presence.NewEngine(writer, cal, presence.SystemClock{}, presence.StandardRules, restoring, &state)
-	engine.OnSaveError = func(err error) { log.Printf("cannot save presence state: %v", err) }
-	pipe := presence.NewPipeline(engine, presence.SystemClock{}, presence.StandardRetry, nil, log.Printf)
-
-	sampler := &presence.Sampler{Reader: winsys.Reader{}, Rules: presence.StandardRules,
-		Wait: func(sec float64, stop <-chan struct{}) bool {
-			t := time.NewTimer(time.Duration(sec * float64(time.Second)))
-			defer t.Stop()
-			select {
-			case <-t.C:
-				return true
-			case <-stop:
-				return false
-			}
-		}}
-	pipe.Start(presence.Multi{&winsys.SessionSource{}, sampler})
-	log.Printf("cadence-presence %s started", version)
-
-	sig := make(chan os.Signal, 1)
-	signal.Notify(sig, os.Interrupt)
-	<-sig
-	if !pipe.StopAndWait(3 * time.Second) {
-		log.Printf("stop timed out: next launch closes the span at its last input")
-	}
+	os.Exit(code)
 }

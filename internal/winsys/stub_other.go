@@ -13,7 +13,7 @@ type Reader struct{}
 
 func (Reader) Read() (float64, bool, error) { return 0, false, errors.New("idle reader needs Windows") }
 
-type SessionSource struct{}
+type SessionSource struct{ OnEndSession func() }
 
 func (*SessionSource) Start(func(presence.Event)) {}
 func (*SessionSource) Stop()                      {}

@@ -83,6 +83,9 @@ type SessionSource struct {
 	hwnd    uintptr
 	done    chan struct{}
 	deliver func(presence.Event)
+	// OnEndSession runs synchronously inside WM_ENDSESSION, after powerOff is delivered, so the caller can flush
+	// and save before Windows ends the process (the Mac's applicationWillTerminate).
+	OnEndSession func()
 }
 
 var active *SessionSource // wndProc is a package-level callback; one source per process
@@ -131,6 +134,9 @@ func wndProc(hwnd, m, wParam, lParam uintptr) uintptr {
 		case wmEndSession:
 			if wParam != 0 {
 				s.deliver(presence.Simple(presence.KindPowerOff))
+				if s.OnEndSession != nil {
+					s.OnEndSession()
+				}
 			}
 		case wmClose:
 			pWTSUnregister.Call(hwnd)
