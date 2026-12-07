@@ -1,0 +1,4 @@
+dist/
+*.exe
+*.ndjson
+presence-machine.json
