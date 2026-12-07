@@ -260,10 +260,12 @@ func TestE2EPauseClosesTheSpanAndResumeResumes(t *testing.T) {
 	if code != 0 || !strings.Contains(out, "paused until") {
 		t.Fatalf("%q %d", out, code)
 	}
-	waitFor(t, "pause to close the open span", 10*time.Second, func() bool { return countType(spoolAll(root), "presence.span") == 1 })
-	s, _ := readState(root)
-	if s.Machine.Open != nil {
-		t.Fatal("span still open after pause")
+	waitFor(t, "pause to close the open span", 10*time.Second, func() bool {
+		s, ok := readState(root)
+		return ok && s.Machine.Open == nil
+	})
+	if n := countType(spoolAll(root), "presence.span"); n != 1 {
+		t.Fatalf("pause should have written the closed span, got %d: %q\nlog:\n%s", n, spoolAll(root), logText(root))
 	}
 	out, _ = runExe(t, "status", "--root", root)
 	if !strings.Contains(out, "paused until") {

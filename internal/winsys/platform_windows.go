@@ -76,9 +76,18 @@ func RestrictToCurrentUser(dir string) error {
 	if err != nil {
 		return err
 	}
-	_, errb, err := run(30*time.Second, sysExe("icacls.exe"), dir, "/inheritance:r", "/grant:r", "*"+sid+":(OI)(CI)F")
-	if err != nil {
-		return fmt.Errorf("icacls: %v: %s", err, strings.TrimSpace(string(errb)))
+	// Three steps, each its own call: drop inherited entries, grant the owner, then remove any explicit entry left
+	// for SYSTEM or Administrators (the Mac's 0700 and 0600 mean the owner only).
+	steps := [][]string{
+		{dir, "/inheritance:r"},
+		{dir, "/grant:r", "*" + sid + ":(OI)(CI)F"},
+		{dir, "/remove:g", "*S-1-5-18", "*S-1-5-32-544"},
+	}
+	for i, a := range steps {
+		_, errb, err := run(30*time.Second, sysExe("icacls.exe"), a...)
+		if err != nil && i < 2 {
+			return fmt.Errorf("icacls: %v: %s", err, strings.TrimSpace(string(errb)))
+		}
 	}
 	return nil
 }

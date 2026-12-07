@@ -185,7 +185,7 @@ func cmdDoctor(args []string) int {
 		open := ""
 		for _, e := range entries {
 			l := strings.ToLower(e)
-			for _, w := range []string{"everyone:", "\\users:", "authenticated users:", "builtin\\users"} {
+			for _, w := range []string{"everyone:", "\\users:", "authenticated users:", "builtin\\users", "nt authority\\system:", "builtin\\administrators:"} {
 				if strings.Contains(l, w) {
 					open = e
 				}

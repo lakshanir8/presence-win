@@ -40,6 +40,14 @@ func main() {
 	winsys.AttachParentConsole()
 	args := os.Args[1:]
 	cmd := "run"
+	if len(args) > 0 {
+		switch args[0] {
+		case "--version", "-version", "-v":
+			args = []string{"version"}
+		case "--help", "-h", "-help":
+			args = []string{"help"}
+		}
+	}
 	if len(args) > 0 && len(args[0]) > 0 && args[0][0] != '-' {
 		cmd, args = args[0], args[1:]
 	}
