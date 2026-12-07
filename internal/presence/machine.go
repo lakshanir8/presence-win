@@ -366,13 +366,22 @@ func (m Machine) Equal(o Machine) bool {
 // Snapshot is what `status` shows about the machine: times and flags only.
 type Snapshot struct {
 	Open      bool      `json:"open"`
-	OpenSince time.Time `json:"open_since,omitempty"`
-	LastInput time.Time `json:"last_input,omitempty"`
+	OpenSince *time.Time `json:"open_since,omitempty"`
+	LastInput *time.Time `json:"last_input,omitempty"`
 	Locked    bool      `json:"locked"`
 	Asleep    bool      `json:"asleep"`
 	Day       string    `json:"started_day,omitempty"`
 }
 
 func (m Machine) Snapshot() Snapshot {
-	return Snapshot{Open: m.IsOpen(), OpenSince: m.open, LastInput: m.lastInput, Locked: m.locked, Asleep: m.asleep, Day: m.startedDay}
+	sn := Snapshot{Open: m.IsOpen(), Locked: m.locked, Asleep: m.asleep, Day: m.startedDay}
+	if !m.open.IsZero() {
+		t := m.open
+		sn.OpenSince = &t
+	}
+	if !m.lastInput.IsZero() {
+		t := m.lastInput
+		sn.LastInput = &t
+	}
+	return sn
 }

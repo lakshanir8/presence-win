@@ -59,13 +59,22 @@ try {
     Invoke-AsUser @('stop') 'stop' | Out-Null
     if (-not $run.WaitForExit(15000)) { Write-Host 'run did not exit after stop'; $fail++ }
     Write-Host ("run exit code: {0}" -f $run.ExitCode)
-    Write-Host '--- the standard user''s folder ACL and files'
-    icacls $root
-    Get-ChildItem $root -Recurse | Select-Object FullName, Length | Format-Table -AutoSize | Out-String | Write-Host
-    Write-Host '--- log'
-    Get-Content "$root\logs\presence.log" -ErrorAction SilentlyContinue
-    if (-not (Test-Path "$root\state\presence-machine.json")) { Write-Host 'no state file'; $fail++ }
-    if (-not (Get-ChildItem "$root\spool" -Filter 'presence-*.ndjson' -ErrorAction SilentlyContinue)) { Write-Host 'no spool file'; $fail++ }
+    # The data folder is owner only, so the runner (an administrator) must be refused: that is the 0700 / 0600 proof.
+    $denied = $false
+    try { Get-ChildItem $root -ErrorAction Stop | Out-Null } catch { $denied = $true }
+    Write-Host ("administrator is refused entry to the owner-only folder: {0}" -f $denied)
+    if (-not $denied) { Write-Host 'folder was readable by an administrator'; $fail++ }
+    # Look inside as the standard user.
+    $bat = "$work\inspect.cmd"
+    "@echo off`r`nicacls `"$root`"`r`ndir /s /b `"$root`"`r`ntype `"$root\logs\presence.log`"`r`n" | Set-Content $bat -Encoding ascii
+    $p = Start-Process -FilePath "$env:SystemRoot\System32\cmd.exe" -ArgumentList @('/c', $bat) -Credential $cred -LoadUserProfile `
+        -WorkingDirectory $work -Wait -PassThru -RedirectStandardOutput "$work\inspect.out" -WindowStyle Hidden
+    $listing = Get-Content "$work\inspect.out" -Raw
+    Write-Host $listing
+    if ($listing -notmatch 'presence-machine\.json') { Write-Host 'no state file'; $fail++ }
+    if ($listing -notmatch 'presence-\d{4}-\d\d-\d\d\.ndjson') { Write-Host 'no spool file'; $fail++ }
+    if ($listing -match '(?i)NT AUTHORITY\\SYSTEM|BUILTIN\\Administrators|Everyone|BUILTIN\\Users') { Write-Host 'folder not owner only'; $fail++ }
+    if ($listing -notmatch 'resumed|started') { Write-Host 'no log'; $fail++ }
 }
 finally {
     net user $user /delete 2>$null | Out-Null
