@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"sync"
 	"time"
+
+	"github.com/lakshanir8/applog-win/applog"
 )
 
 // Retry is how an event the store would not take is tried again (SPEC 8.4).
@@ -88,6 +90,9 @@ type Pipeline struct {
 	paused time.Time
 	source EventSource
 	done   chan struct{}
+	// Log receives a presence.deliver record for each retry and each give-up, the Mac PresencePipeline
+	// counterpart. Nil logs nothing.
+	Log applog.Sink
 }
 
 func NewPipeline(rec Recording, clock Clock, retry Retry, sleep func(time.Duration), log Logger) *Pipeline {
@@ -127,6 +132,7 @@ func (p *Pipeline) consume() {
 
 func (p *Pipeline) deliver(ev Event, at time.Time) {
 	attempt := 1
+	watch := applog.NewStopwatch()
 	for {
 		_, fail := p.rec.RecordPresence(ev, at)
 		if fail == nil {
@@ -134,9 +140,11 @@ func (p *Pipeline) deliver(ev Event, at time.Time) {
 		}
 		if attempt >= p.retry.MaxAttempts || !p.retry.retries(fail.Kind) {
 			p.log("presence deliver gave up: event=%s kind=%d attempt=%d", ev.Kind, fail.Kind, attempt)
+			logPresence(p.Log, applog.OpPresenceDeliver, applog.GaveUp(logCode(fail.Kind), attempt), watch.Millis())
 			return
 		}
 		p.log("presence deliver retry: event=%s kind=%d attempt=%d", ev.Kind, fail.Kind, attempt)
+		logPresence(p.Log, applog.OpPresenceDeliver, applog.Retry(logCode(fail.Kind), attempt), watch.Millis())
 		p.sleep(p.retry.delay(attempt))
 		attempt++
 	}

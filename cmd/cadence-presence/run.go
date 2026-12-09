@@ -8,6 +8,7 @@ import (
 	"os/signal"
 	"time"
 
+	"github.com/lakshanir8/applog-win/applog"
 	"github.com/lakshanir8/presence-win/internal/logfile"
 	"github.com/lakshanir8/presence-win/internal/presence"
 	"github.com/lakshanir8/presence-win/internal/winsys"
@@ -66,6 +67,11 @@ func cmdRun(args []string) int {
 	engine := presence.NewEngine(writer, cal, presence.SystemClock{}, presence.StandardRules, restoring, &state)
 	engine.OnSaveError = func(err error) { log.Printf("cannot save presence state: %v", err) }
 	pipe := presence.NewPipeline(engine, presence.SystemClock{}, presence.StandardRetry, nil, log.Printf)
+	// The fixed-vocabulary app log (SPEC 13): app.log and the Application event log, so Copy diagnostics has
+	// what presence did. Records carry outcomes and timings only, never content.
+	appLog := applog.System()
+	engine.Log = appLog
+	pipe.Log = appLog
 
 	sampler := &presence.Sampler{Reader: winsys.Reader{}, Rules: presence.StandardRules, Wait: waitOrStop}
 	session := &winsys.SessionSource{OnEndSession: func() { pipe.StopAndWait(time.Second) }}
