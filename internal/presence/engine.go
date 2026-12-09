@@ -5,6 +5,8 @@ import (
 	"io"
 	"sync"
 	"time"
+
+	"github.com/lakshanir8/applog-win/applog"
 )
 
 func bytesReader(b []byte) io.Reader { return bytes.NewReader(b) }
@@ -59,6 +61,8 @@ type Engine struct {
 	state   *StateFile
 	// OnSaveError is called when the state file cannot be written; the event itself has been recorded.
 	OnSaveError func(error)
+	// Log receives one fixed-vocabulary record per event, the Mac AppLog counterpart. Nil logs nothing.
+	Log applog.Sink
 }
 
 func NewEngine(w Writer, cal Calendar, clock Clock, rules Rules, restoring *Machine, state *StateFile) *Engine {
@@ -77,21 +81,32 @@ func (e *Engine) Machine() Machine {
 	return e.machine
 }
 
-// RecordPresence implements Recording.
+// RecordPresence implements Recording. One record per event, as the Mac AppWriter records it: a sample or an
+// event with its outcome and millis, and a save failure of the state file as presence.save.
 func (e *Engine) RecordPresence(ev Event, at time.Time) (Write, *StoreFailure) {
 	e.mu.Lock()
 	defer e.mu.Unlock()
+	watch := applog.NewStopwatch()
+	op := applog.OpPresenceEvent
+	if ev.Kind == KindSample {
+		op = applog.OpPresenceSample
+	}
 	next := e.machine
 	outputs := next.Handle(ev, at, e.cal)
 	written, fail := e.writer.WritePresence(outputs, e.clock.Now())
 	if fail != nil {
+		logPresence(e.Log, op, applog.Failed(logCode(fail.Kind)), watch.Millis())
 		return Write{}, fail
 	}
 	e.machine = next
 	if e.state != nil {
-		if err := e.state.Save(next); err != nil && e.OnSaveError != nil {
-			e.OnSaveError(err)
+		if err := e.state.Save(next); err != nil {
+			logPresence(e.Log, applog.OpPresenceSave, applog.Failed(applog.CodeOther), 0)
+			if e.OnSaveError != nil {
+				e.OnSaveError(err)
+			}
 		}
 	}
+	logPresence(e.Log, op, applog.OK(), watch.Millis())
 	return written, nil
 }
